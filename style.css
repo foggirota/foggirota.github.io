@@ -75,6 +75,10 @@ h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
 
 footer { height: clamp(9rem, 20vw, 17rem); margin-top: 1rem; background: url(img/stripe.jpg) center bottom / cover no-repeat; display: flex; align-items: flex-end; justify-content: center; }
 footer p { margin-bottom: .9rem; padding: .15rem .8rem; border-radius: 99px; background: rgb(251 253 254 / .8); color: var(--soft); font-size: .875rem; }
+footer a { color: inherit; }
+
+.privacy { max-width: 44rem; padding-block: 3.5rem; }
+.privacy p { margin-top: 1.1rem; }
 
 #meadow:not([open]) { display: none; }
 #meadow { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: linear-gradient(#cfe4f2, #f4f9fc 70%); color: var(--ink); }
