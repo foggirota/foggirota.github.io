@@ -79,7 +79,7 @@
       seg[f] = L * (.9 + .2 * Math.random()) / (BEADS - 1);
       for (let b = 0, i = f * BEADS; b < BEADS; b++, i++) { x[i] = rootX[f]; y[i] = rootY[f] - b * seg[f]; }
     }
-    ant.x = W * .8; ant.dir = -1; ant.rest = 0;
+    ant.x = antHome(); ant.dir = -1; ant.rest = 0;
     resolution(Math.min(devicePixelRatio || 1, 1.5) * quality);
   }
 
@@ -116,10 +116,12 @@
   }
 
   // The ant strolls to and fro along the ground behind the stems, with an occasional pause.
+  // On the right on wide screens; nearer the middle on an upright phone, well clear of the edge.
+  const antHome = () => Math.min(W * (W < H ? .6 : .8), W - 6 * R);
   function walk() {
     if (ant.rest > 0) { ant.rest -= DT; return; }
     ant.x += ant.dir * .6 * R * DT; ant.leg += 9 * DT;
-    const home = W * .8;
+    const home = antHome();
     if (Math.abs(ant.x - home) > 3 * R && (ant.x - home) * ant.dir > 0) { ant.dir *= -1; ant.rest = .5 + Math.random(); }
     else if (Math.random() < .15 * DT) ant.rest = .4 + 1.2 * Math.random();
   }
